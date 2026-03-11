@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ESP32 Sensor Dashboard</title>
+<title>ESP32 IoT Dashboard</title>
 
 <style>
 
@@ -13,31 +14,32 @@ color:white;
 text-align:center;
 }
 
-.card{
-background:#1e293b;
-margin:15px;
-padding:20px;
-border-radius:12px;
-font-size:22px;
-}
-
 h1{
 margin-top:20px;
 }
 
-.status{
+.card{
+background:#1e293b;
+margin:15px;
+padding:20px;
+border-radius:10px;
+font-size:22px;
+}
+
+#status{
 color:#22c55e;
-margin-bottom:10px;
+margin:10px;
 }
 
 </style>
+
 </head>
 
 <body>
 
 <h1>ESP32 Sensor Dashboard</h1>
 
-<div class="status" id="status">Connecting...</div>
+<div id="status">Connecting...</div>
 
 <div class="card">
 Temperature: <span id="temp">--</span> °C
@@ -61,13 +63,15 @@ Longitude: <span id="lng">--</span>
 
 <script>
 
-const espIP = "http://192.168.31.25/data";
+const ESP32_API = "http://192.168.31.25/data"; // replace with your ESP32 IP
 
-function updateData(){
+async function updateData(){
 
-fetch(espIP)
-.then(res => res.json())
-.then(data => {
+try{
+
+const response = await fetch(ESP32_API);
+
+const data = await response.json();
 
 document.getElementById("status").innerText = "Connected";
 
@@ -77,16 +81,17 @@ document.getElementById("gas").innerText = data.gas;
 document.getElementById("lat").innerText = data.lat;
 document.getElementById("lng").innerText = data.lng;
 
-})
-.catch(err => {
+}
+catch(error){
 
 document.getElementById("status").innerText = "Connection Failed";
 
-});
+}
 
 }
 
 setInterval(updateData,2000);
+
 updateData();
 
 </script>

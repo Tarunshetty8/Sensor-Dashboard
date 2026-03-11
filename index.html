@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Sensor Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+.card{
+background:#1e293b;
+margin:15px;
+padding:20px;
+border-radius:12px;
+font-size:22px;
+}
+
+h1{
+margin-top:20px;
+}
+
+.status{
+color:#22c55e;
+margin-bottom:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>ESP32 Sensor Dashboard</h1>
+
+<div class="status" id="status">Connecting...</div>
+
+<div class="card">
+Temperature: <span id="temp">--</span> °C
+</div>
+
+<div class="card">
+Humidity: <span id="hum">--</span> %
+</div>
+
+<div class="card">
+Gas Level: <span id="gas">--</span>
+</div>
+
+<div class="card">
+Latitude: <span id="lat">--</span>
+</div>
+
+<div class="card">
+Longitude: <span id="lng">--</span>
+</div>
+
+<script>
+
+const espIP = "http://192.168.31.25/data";
+
+function updateData(){
+
+fetch(espIP)
+.then(res => res.json())
+.then(data => {
+
+document.getElementById("status").innerText = "Connected";
+
+document.getElementById("temp").innerText = data.temperature;
+document.getElementById("hum").innerText = data.humidity;
+document.getElementById("gas").innerText = data.gas;
+document.getElementById("lat").innerText = data.lat;
+document.getElementById("lng").innerText = data.lng;
+
+})
+.catch(err => {
+
+document.getElementById("status").innerText = "Connection Failed";
+
+});
+
+}
+
+setInterval(updateData,2000);
+updateData();
+
+</script>
+
+</body>
+</html>
